@@ -1,3 +1,4 @@
+import { AppLocalization } from '../locales/AppLocalization'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import './Dialog.css'
@@ -23,7 +24,7 @@ export function Dialog({ title, children, busy, close }: Props) {
       <div className="panel">
         <div className="row">
           <h2 id="dialog-title">{title}</h2>
-          <button aria-label="Fechar" disabled={busy} onClick={close}>
+          <button aria-label={AppLocalization.current.close} disabled={busy} onClick={close}>
             <X />
           </button>
         </div>

@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: Manrope;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  font-family: Manrope, sans-serif;
+  color: #201e1b;
+  background: #f9f8f5;
+  font-weight: 500;
+  --orange: #ef781c;
+  --line: #e7e4dd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+button,
+a {
+  transition:
+    color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+
+button:hover,
+a:hover {
+  color: #ba500e;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.wrap {
+  width: 86%;
+  max-width: 1420px;
+  margin: auto;
+}
+
+.row,
+.primary,
+h2,
+.link {
+  display: flex;
+  align-items: center;
+}
+
+.row {
+  justify-content: space-between;
+}
+
+.primary {
+  background: #201f1d;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 17px 26px;
+  border-radius: 50px;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(28px, 2.8vw, 46px);
+}
+
+.primary:hover {
+  background: #3c362e;
+  transform: translateY(-2px);
+  color: white;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  gap: 11px;
+}
+
+h2 svg {
+  color: var(--orange);
+  width: 25px;
+  height: 25px;
+}
+
+.link {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 750;
+  color: #b64b00;
+}
+
+@media (max-width: 1150px) {
+  .wrap {
+    width: 90%;
+  }
+}
+
+@media (max-width: 940px) {
+  .primary {
+    padding: 14px 19px;
+  }
+}
+
+@media (max-width: 740px) {
+  .primary {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  h2 {
+    font-size: 16px;
+    gap: 7px;
+  }
+  h2 svg {
+    width: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
