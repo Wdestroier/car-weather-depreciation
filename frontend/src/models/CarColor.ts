@@ -1,0 +1,15 @@
+export enum CarColor {
+  WHITE = 'white',
+  BLACK = 'black',
+  SILVER = 'silver',
+  GRAY = 'gray',
+  RED = 'red',
+  BLUE = 'blue',
+  GREEN = 'green',
+  YELLOW = 'yellow',
+  ORANGE = 'orange',
+  BROWN = 'brown',
+  BEIGE = 'beige',
+  GOLD = 'gold',
+  PURPLE = 'purple',
+}
