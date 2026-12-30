@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend",
+      "type": "debugpy",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/backend/.env",
+      "python": "${workspaceFolder}/backend/.venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe"
+      },
+      "program": "${workspaceFolder}/backend/manage.py",
+      "args": ["runserver", "29000", "--noreload"],
+      "django": true,
+      "console": "internalConsole"
+    },
+    {
+      "name": "Frontend",
+      "type": "node",
+      "windows": {
+        "runtimeExecutable": "${env:ProgramFiles}/nodejs/node.exe"
+      },
+      "request": "launch",
+      "cwd": "${workspaceFolder}/frontend",
+      "program": "${workspaceFolder}/frontend/node_modules/vite/bin/vite.js",
+      "console": "internalConsole",
+      "outputCapture": "std",
+      "env": { "NO_COLOR": "1" },
+      "serverReadyAction": {
+        "pattern": "Local:\\s+(http://localhost:29001/)",
+        "action": "openExternally"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Backend + Frontend",
+      "configurations": ["Backend", "Frontend"],
+      "stopAll": true
+    }
+  ]
+}

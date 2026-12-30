@@ -13,6 +13,10 @@ def main():
         raise ImportError(
             "Couldn't import Django. Did you forget to activate a virtual environment?"
         ) from exc
+    if sys.argv[1:2] == ["runserver"]:
+        from django.core.management.commands.runserver import Command
+
+        Command.default_port = "29000"
     execute_from_command_line(sys.argv)
 
 
