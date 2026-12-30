@@ -7,7 +7,7 @@ from django.db import transaction
 from django.db.models import F, Min, Sum
 from django.utils import timezone
 
-from .infra import OpenWeatherClientError, OpenWeatherService
+from .infra import WeatherClientError, WeatherService
 from .models import (
     ExposureInterval,
     PaintWearLevel,
@@ -31,14 +31,14 @@ class ExposureService:
     )
     MINIMUM_TRACKING_DAYS = 1
 
-    def __init__(self, weather_service: OpenWeatherService | None = None) -> None:
+    def __init__(self, weather_service: WeatherService | None = None) -> None:
         """Initialize the weather client and retain configuration errors."""
         self._weather_service = weather_service
         self._weather_configuration_error = ""
         if weather_service is None:
             try:
-                self._weather_service = OpenWeatherService()
-            except OpenWeatherClientError as error:
+                self._weather_service = WeatherService.from_environment()
+            except WeatherClientError as error:
                 self._weather_configuration_error = str(error)
 
     def get_vehicle_summary(self, vehicle_id: int) -> VehicleExposureSummary:
@@ -192,7 +192,7 @@ class ExposureService:
     def _calculate_exposure(self, interval: ExposureInterval) -> Decimal:
         """Fetch solar data for each UTC day and calculate the exposure."""
         if self._weather_service is None:
-            raise OpenWeatherClientError(self._weather_configuration_error)
+            raise WeatherClientError(self._weather_configuration_error)
         day = interval.started_at.date()
         solar_intervals = []
         while datetime.combine(day, time.min, UTC) < interval.ended_at:
@@ -244,12 +244,12 @@ class ExposureService:
             if overlap_start >= overlap_end:
                 continue
             if overlap_start != covered_until:
-                raise OpenWeatherClientError("Solar intervals have a gap or overlap.")
+                raise WeatherClientError("Solar intervals have a gap or overlap.")
             covered_seconds = Decimal(str((overlap_end - overlap_start).total_seconds()))
             block_seconds = Decimal(str((block.ended_at - block.started_at).total_seconds()))
             total += block.incident_solar_energy_wh_m2 * covered_seconds / block_seconds
             covered_until = overlap_end
 
         if covered_until != ended_at:
-            raise OpenWeatherClientError("Solar data does not cover the whole exposure interval.")
+            raise WeatherClientError("Solar data does not cover the whole exposure interval.")
         return total.quantize(Decimal("0.001"))

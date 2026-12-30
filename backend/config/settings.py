@@ -28,7 +28,7 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "Car Weather Depreciation API",
     "DESCRIPTION": (
         "Register vehicles and track solar exposure. Use ISO 8601 timestamps "
-        "with an offset or Z. Only creating or editing exposures calls OpenWeather. "
+        "with an offset or Z. Only creating or editing exposures calls the configured weather provider. "
         "Paint wear is an estimate based on recorded intervals. "
         "This demo has no user authentication."
     ),

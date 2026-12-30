@@ -57,12 +57,12 @@ export class PortugueseAppLocalization implements AppLocalization {
   readonly lastStage = 'Último estágio'
   readonly noNextStage = 'Não há outro estágio previsto.'
   readonly weatherError =
-    'Dados solares indisponíveis. Confira a conexão e o acesso à API Solar Irradiance da OpenWeather.'
+    'Dados solares indisponíveis. Confira a conexão e o acesso à API de dados meteorológicos.'
   readonly overlap = 'Já existe uma exposição nesse horário.'
   readonly notFound = 'Registro não encontrado. Atualize a página.'
   readonly requestError = 'Não foi possível concluir. Confira os dados e tente novamente.'
   readonly instructions =
-    'Adicione seu veículo e registre quando e onde ele ficou ao sol. A OpenWeather fornece a energia solar do intervalo.'
+    'Adicione seu veículo e registre quando e onde ele ficou ao sol. O serviço meteorológico fornece a energia solar do intervalo.'
   readonly chartExplanation =
     'O gráfico agrupa cada registro pelo dia de início, no horário local. Os totais consideram todo o histórico.'
   readonly wearExplanation =

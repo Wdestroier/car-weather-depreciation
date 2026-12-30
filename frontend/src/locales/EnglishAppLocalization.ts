@@ -57,12 +57,12 @@ export class EnglishAppLocalization implements AppLocalization {
   readonly lastStage = 'Final stage'
   readonly noNextStage = 'No further stages are expected.'
   readonly weatherError =
-    'Solar data is unavailable. Check your connection and access to the OpenWeather Solar Irradiance API.'
+    'Solar data is unavailable. Check your connection and weather API access.'
   readonly overlap = 'This time overlaps an existing exposure.'
   readonly notFound = 'Record not found. Refresh the page.'
   readonly requestError = 'Check the details and try again.'
   readonly instructions =
-    'Add your vehicle and log when and where it was in the sun. OpenWeather provides solar energy data for that time and location.'
+    'Add your vehicle and log when and where it was in the sun. The weather service provides solar energy data for that time and location.'
   readonly chartExplanation =
     'The chart groups exposures by the day they started, using local time. Totals include the entire history.'
   readonly wearExplanation =

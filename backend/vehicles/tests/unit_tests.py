@@ -3,7 +3,7 @@ from decimal import Decimal
 
 from django.test import SimpleTestCase
 
-from ..infra import OpenWeatherClientError
+from ..infra import WeatherClientError
 from ..models import PaintWearLevel, SolarInterval
 from ..services import ExposureService
 
@@ -36,7 +36,7 @@ class SolarExposureCalculationTests(SimpleTestCase):
             ([block, block], block.ended_at),
         ):
             with self.subTest(blocks=blocks):
-                with self.assertRaises(OpenWeatherClientError):
+                with self.assertRaises(WeatherClientError):
                     self.service._sum_solar_exposure(blocks, block.started_at, ended_at)
 
 

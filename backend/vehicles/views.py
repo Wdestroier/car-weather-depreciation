@@ -7,7 +7,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.views import exception_handler
 
-from .infra import OpenWeatherClientError
+from .infra import WeatherClientError
 from .models import ExposureInterval, Vehicle
 from .serializers import ExposureSerializer, VehicleSerializer, VehicleSummarySerializer
 from .services import ExposureService
@@ -19,7 +19,7 @@ def api_exception_handler(exc, context):
         exc = exceptions.ValidationError(getattr(exc, "message_dict", exc.messages))
     elif isinstance(exc, (Vehicle.DoesNotExist, ExposureInterval.DoesNotExist)):
         exc = exceptions.NotFound()
-    elif isinstance(exc, OpenWeatherClientError):
+    elif isinstance(exc, WeatherClientError):
         return Response({"detail": str(exc)}, status=502)
     return exception_handler(exc, context)
 

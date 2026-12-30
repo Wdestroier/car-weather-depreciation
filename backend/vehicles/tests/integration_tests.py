@@ -41,7 +41,7 @@ class VehicleApiTests(APITestCase):
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json(), {"status": "unavailable"})
 
-    @patch.dict(os.environ, {"OPENWEATHER_API_KEY": "test-key"})
+    @patch.dict(os.environ, {"WEATHER_PROVIDER": "openweather", "OPENWEATHER_API_KEY": "test-key"})
     @patch("vehicles.infra.requests.get")
     def test_vehicle_lifecycle(self, get):
         """Edit a vehicle, create an exposure, check totals and delete it."""
@@ -74,7 +74,7 @@ class VehicleApiTests(APITestCase):
         for url in (self.url, self.exposures, self.url + "summary/"):
             self.assertEqual(self.client.get(url).status_code, 404)
 
-    @patch.dict(os.environ, {"OPENWEATHER_API_KEY": "test-key"})
+    @patch.dict(os.environ, {"WEATHER_PROVIDER": "openweather", "OPENWEATHER_API_KEY": "test-key"})
     @patch("vehicles.infra.requests.get")
     def test_weather_failure(self, get):
         """Report OpenWeather errors without persisting data or leaking keys."""
@@ -83,3 +83,52 @@ class VehicleApiTests(APITestCase):
         self.assertEqual(response.status_code, 502)
         self.assertNotIn(b"test-key", response.content)
         self.assertEqual(self.client.get(self.exposures).json(), [])
+
+    @patch.dict(os.environ, {
+        "WEATHER_PROVIDER": "visualcrossing",
+        "VISUALCROSSING_API_KEY": "visual-test-key",
+    })
+    @patch("vehicles.infra.requests.get")
+    def test_visual_crossing_exposure(self, get):
+        """Prorate 1.8 MJ/m² over 15 minutes of a 500 Wh/m² hour."""
+        get.return_value.status_code = 200
+        get.return_value.json.return_value = {
+            "days": [{"hours": [{"datetimeEpoch": 1735743600, "solarenergy": 1.8}]}],
+        }
+        response = self.client.post(self.exposures, self.interval, format="json")
+        self.assertEqual(response.status_code, 201, response.content)
+        self.assertEqual(response.json()["solar_exposure_wh_m2"], 125)
+        self.assertIn("/-27.590000,-48.550000/2025-01-01", get.call_args.args[0])
+        params = get.call_args.kwargs["params"]
+        self.assertEqual(params["key"], "visual-test-key")
+        self.assertEqual(params["timezone"], "Z")
+
+    @patch.dict(os.environ, {
+        "WEATHER_PROVIDER": "visualcrossing",
+        "VISUALCROSSING_API_KEY": "visual-test-key",
+    })
+    @patch("vehicles.infra.requests.get")
+    def test_unavailable_solar_energy(self, get):
+        """Do not persist zero exposure for missing or invalid weather data."""
+        get.return_value.status_code = 200
+        for energy in (None, -1, "NaN"):
+            with self.subTest(energy=energy):
+                get.return_value.json.return_value = {
+                    "days": [{"hours": [{"datetimeEpoch": 1735743600, "solarenergy": energy}]}],
+                }
+                response = self.client.post(self.exposures, self.interval, format="json")
+                self.assertEqual(response.status_code, 502)
+        self.assertEqual(self.client.get(self.exposures).json(), [])
+
+    @patch.dict(os.environ, {
+        "WEATHER_PROVIDER": "visualcrossing",
+        "VISUALCROSSING_API_KEY": "",
+        "OPENWEATHER_API_KEY": "other-provider-key",
+    })
+    @patch("vehicles.infra.requests.get")
+    def test_missing_provider_key(self, get):
+        """Never send another provider's key or block reading saved data."""
+        response = self.client.post(self.exposures, self.interval, format="json")
+        self.assertEqual(response.status_code, 502)
+        self.assertEqual(self.client.get(self.url + "summary/").status_code, 200)
+        get.assert_not_called()
