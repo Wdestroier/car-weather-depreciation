@@ -42,6 +42,18 @@ class WeatherService(ABC):
     ) -> list[SolarInterval]:
         """Fetch solar energy in Wh/m² for a UTC day."""
         url, params = self._request_parameters(latitude, longitude, day)
+        response = self._send_request(url, params)
+        try:
+            intervals = self._parse_solar_intervals(response.json(parse_float=Decimal), day)
+            if not intervals:
+                raise ValueError("No solar intervals.")
+            
+            return intervals
+        except (KeyError, TypeError, ValueError, InvalidOperation, OverflowError, OSError):
+            raise WeatherClientError(f"{self.NAME} returned invalid solar data.") from None
+
+    def _send_request(self, url: str, params: dict[str, str]) -> requests.Response:
+        """Send the request and report connection and HTTP errors."""
         try:
             response = requests.get(
                 url, params=params, timeout=(3.05, 15), allow_redirects=False,
@@ -51,27 +63,19 @@ class WeatherService(ABC):
 
         if not 200 <= response.status_code < 300:
             raise WeatherClientError(f"{self.NAME} returned HTTP {response.status_code}.")
-
-        try:
-            intervals = self._parse_solar_intervals(response.json(parse_float=Decimal), day)
-            if not intervals:
-                raise ValueError("No solar intervals.")
-            return intervals
-        except (KeyError, TypeError, ValueError, InvalidOperation, OverflowError, OSError):
-            raise WeatherClientError(f"{self.NAME} returned invalid solar data.") from None
+        
+        return response
 
     @abstractmethod
     def _request_parameters(
         self, latitude: Decimal | float, longitude: Decimal | float, day: date,
     ) -> tuple[str, dict[str, str]]:
         """Build the URL and query parameters for the provider."""
-
     @abstractmethod
     def _parse_solar_intervals(
         self, payload: dict[str, Any], day: date,
     ) -> list[SolarInterval]:
         """Normalize the provider response to UTC intervals."""
-
     def _energy(self, value: Any) -> Decimal:
         """Reject missing or invalid energy instead of assuming zero."""
         energy = Decimal(str(value))
@@ -110,15 +114,19 @@ class OpenWeatherService(WeatherService):
             raise ValueError("Expected a non-empty list of solar intervals.")
 
         intervals = []
+
         for record in records:
             started_at = self._parse_utc_time(day, record["start"])
             ended_at = self._parse_utc_time(day, record["end"])
+
             if ended_at == datetime.combine(day, time.min, UTC):
                 ended_at += timedelta(days=1)
 
             incident_solar_energy_wh_m2 = self._energy(record["irradiation"]["cloudy_sky"]["ghi"])
+
             if ended_at - started_at != self.INTERVAL_DURATION:
                 raise ValueError("Expected a 15-minute solar interval.")
+            
             intervals.append(SolarInterval(started_at, ended_at, incident_solar_energy_wh_m2))
 
         return intervals
@@ -126,6 +134,7 @@ class OpenWeatherService(WeatherService):
     def _parse_utc_time(self, day: date, value: str) -> datetime:
         if value == "24:00":
             return datetime.combine(day + timedelta(days=1), time.min, UTC)
+        
         return datetime.combine(day, time.fromisoformat(value), UTC)
 
 
@@ -142,6 +151,7 @@ class VisualCrossingService(WeatherService):
         """Request the 24 hourly totals ending at 01:00 through midnight."""
         tomorrow = day + timedelta(days=1)
         url = f"{self.TIMELINE_URL}/{latitude},{longitude}/{day}T01:00:00/{tomorrow}T01:00:00"
+
         return url, {
             "key": self._api_key,
             "timezone": "Z",
@@ -157,14 +167,19 @@ class VisualCrossingService(WeatherService):
     ) -> list[SolarInterval]:
         """Convert accumulated hourly solar energy from MJ/m² to Wh/m²."""
         intervals = []
+
         for record in payload["days"]:
             for hour in record["hours"]:
                 ended_at = datetime.fromtimestamp(hour["datetimeEpoch"], UTC)
                 started_at = ended_at - self.INTERVAL_DURATION
+
                 if started_at.date() != day:
                     continue
+
                 if started_at.time() != time(started_at.hour):
                     raise ValueError("Expected an hourly boundary.")
+                
                 energy = self._energy(hour["solarenergy"]) / self.MJ_PER_WH
                 intervals.append(SolarInterval(started_at, ended_at, energy))
+
         return intervals

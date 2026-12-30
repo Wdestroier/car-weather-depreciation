@@ -51,5 +51,5 @@ class PaintWearCalculationTests(SimpleTestCase):
             ("10950", PaintWearLevel.HEAVILY_WORN, None),
         ):
             with self.subTest(exposure=exposure):
-                result = service._assess_paint_wear(Decimal(exposure))
+                result = service._classify_paint_wear(Decimal(exposure))
                 self.assertEqual(result, (expected_level, expected_next))
