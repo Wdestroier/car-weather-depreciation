@@ -32,7 +32,7 @@ export function History({ records, edit, remove }: Props) {
             {formatTime(row.ended_at)}
           </span>
           <span className="coords">
-            {row.latitude}°, {row.longitude}°
+            {formatNumber(row.latitude, 6)}°, {formatNumber(row.longitude, 6)}°
           </span>
           <strong>{formatNumber(row.solar_exposure_wh_m2 / 1000, 3)} kWh/m²</strong>
 

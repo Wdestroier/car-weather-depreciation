@@ -1,9 +1,26 @@
 import type { CarColor } from '../models/CarColor'
 import type { PaintWearLevel } from '../models/PaintWearLevel'
+import { EnglishAppLocalization } from './EnglishAppLocalization'
 import { PortugueseAppLocalization } from './PortugueseAppLocalization'
 
 export abstract class AppLocalization {
-  static readonly current: AppLocalization = new PortugueseAppLocalization()
+  static readonly current: AppLocalization = AppLocalization.resolve(
+    window.location.pathname,
+    navigator.language,
+  )
+
+  private static resolve(path: string, language: string): AppLocalization {
+    switch (path.split('/')[1].toLowerCase()) {
+      case 'en-us':
+        return new EnglishAppLocalization()
+      case 'pt-br':
+        return new PortugueseAppLocalization()
+      default:
+        return language.toLowerCase().split('-')[0] === 'pt'
+          ? new PortugueseAppLocalization()
+          : new EnglishAppLocalization()
+    }
+  }
 
   abstract readonly locale: string
   abstract readonly pageTitle: string
