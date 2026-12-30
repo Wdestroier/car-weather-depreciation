@@ -1,6 +1,7 @@
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from decimal import Decimal
+from enum import StrEnum
 
 from django.db import models
 
@@ -69,6 +70,37 @@ class ExposureInterval(BaseModel):
                 name="exposure_interval_nonnegative_energy",
             ),
         ]
+
+
+class PaintWearLevel(StrEnum):
+    FACTORY_NEW = "factory_new"
+    SLIGHTLY_WORN = "slightly_worn"
+    WORN = "worn"
+    HEAVILY_WORN = "heavily_worn"
+
+
+class VehicleExposureSummary(BaseModel):
+    vehicle = models.OneToOneField(
+        Vehicle,
+        on_delete=models.CASCADE,
+        related_name="exposure_summary",
+    )
+    total_exposure_kwh_m2 = models.DecimalField(
+        max_digits=20,
+        decimal_places=6,
+        default=Decimal("0"),
+    )
+    total_duration = models.DurationField(default=timedelta)
+    started_at = models.DateTimeField(null=True, blank=True)
+
+    # Calculated by ExposureService, never stored.
+    total_hours: Decimal
+    average_daily_exposure_kwh_m2: Decimal | None
+    paint_wear_level: PaintWearLevel
+    next_paint_wear_level: PaintWearLevel | None
+    threshold_kwh_m2: Decimal | None
+    remaining_exposure_kwh_m2: Decimal | None
+    estimated_wear_date: date | None
 
 
 @dataclass(frozen=True)
