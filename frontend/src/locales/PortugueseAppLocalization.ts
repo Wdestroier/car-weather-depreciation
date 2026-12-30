@@ -24,7 +24,6 @@ export class PortugueseAppLocalization implements AppLocalization {
   readonly emptyGarage = 'Sua garagem está vazia'
   readonly emptyGarageHint =
     'Adicione um veículo para acompanhar a exposição ao sol e o desgaste estimado da pintura.'
-  readonly onixImage = 'Ilustração do Chevrolet Onix Hatch RS preto'
   readonly imageUnavailable = 'Imagem indisponível'
   readonly addExposure = 'Registrar exposição'
   readonly register = 'Registrar'

@@ -1,0 +1,92 @@
+.chart {
+  height: 120px;
+  margin: 25px 16px 35px 28px;
+  position: relative;
+}
+
+.chart svg,
+.gridline {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gridline {
+  border-top: 1px dashed #e8e5de;
+  height: 0;
+}
+
+.gridline span,
+.point span {
+  font-size: 11px;
+  color: #736f69;
+  position: absolute;
+  font-weight: 600;
+}
+
+.gridline span {
+  right: calc(100% + 15px);
+  top: 0;
+  transform: translateY(-50%);
+}
+
+.point {
+  height: 100%;
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.point i,
+.point b,
+.point span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.point span {
+  top: calc(100% + 12px);
+}
+
+.point i {
+  background: #ec7819;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin-top: -5px;
+}
+
+.point b {
+  background: #282521;
+  color: white;
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+@media (max-width: 740px) {
+  .chart {
+    height: 100px;
+    margin: 20px 12px 30px 19px;
+  }
+
+  .gridline span {
+    right: calc(100% + 9px);
+  }
+
+  .point span {
+    font-size: 10px;
+  }
+
+  .point:first-of-type b {
+    left: 125%;
+  }
+
+  .point:last-of-type b {
+    left: -25%;
+  }
+}

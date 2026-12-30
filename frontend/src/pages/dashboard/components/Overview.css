@@ -1,0 +1,184 @@
+.stat,
+.stat span,
+.forecast {
+  display: flex;
+  align-items: center;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 1.48fr 1fr;
+  gap: 24px;
+}
+
+.period {
+  border: 1px solid #24201c33;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.period {
+  position: relative;
+  font-size: 12px;
+  border-color: var(--line);
+}
+
+.period select {
+  appearance: none;
+  padding: 9px 34px 9px 15px;
+}
+
+.period svg {
+  position: absolute;
+  right: 11px;
+  top: 11px;
+  pointer-events: none;
+}
+
+.stat {
+  font-size: 38px;
+  letter-spacing: -0.05em;
+  font-weight: 750;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.stat small {
+  font-size: 17px;
+  color: #716e66;
+  letter-spacing: 0;
+  font-weight: 600;
+  align-self: center;
+  padding-top: 8px;
+}
+
+.stat span {
+  letter-spacing: 0;
+  padding-left: 18px;
+  border-left: 1px solid #ddd9d1;
+  margin-left: 9px;
+  font-size: 14px;
+  gap: 7px;
+  color: #67645f;
+  font-weight: 600;
+}
+
+.paint .row:first-child {
+  min-height: 38px;
+}
+
+.paint button {
+  color: #817f7b;
+}
+
+.paint .stat {
+  font-size: clamp(26px, 2.35vw, 39px);
+  min-height: 57px;
+}
+
+.scale {
+  display: flex;
+  gap: 5px;
+  margin: 22px 0 12px;
+}
+
+.scale div {
+  height: 8px;
+  border-radius: 6px;
+  flex: 1;
+}
+
+.scale i {
+  display: block;
+  width: 18px;
+  height: 18px;
+  box-shadow:
+    0 0 0 1px #352b1f20,
+    0 2px 5px #0002;
+  border-radius: 50%;
+  border: 3px solid white;
+  margin: -5px auto;
+}
+
+.labels {
+  color: #716d68;
+  font-size: 13px;
+}
+
+.forecast {
+  margin-top: 27px;
+  padding-top: 20px;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.forecast svg {
+  color: #6a665e;
+  flex-shrink: 0;
+}
+
+.forecast p {
+  color: #736e67;
+  margin-top: 4px;
+}
+
+@media (max-width: 1150px) {
+  .overview {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+  }
+
+  .stat {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 940px) {
+  .overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 740px) {
+  .period {
+    font-size: 11px;
+  }
+
+  .period select {
+    padding: 8px 24px 8px 8px;
+  }
+
+  .period svg {
+    right: 6px;
+    top: 9px;
+  }
+
+  .stat {
+    font-size: 29px;
+    gap: 5px;
+  }
+
+  .stat small {
+    font-size: 14px;
+  }
+
+  .stat span {
+    font-size: 12px;
+    margin-left: 5px;
+    padding-left: 9px;
+  }
+
+  .paint .stat {
+    margin: 0;
+  }
+
+  .scale {
+    margin-top: 12px;
+  }
+
+  .forecast {
+    font-size: 13px;
+  }
+}

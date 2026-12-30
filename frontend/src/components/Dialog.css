@@ -5,30 +5,38 @@ dialog {
   border-radius: 24px;
   color: inherit;
 }
+
 dialog::backdrop {
   background: #211a1566;
   backdrop-filter: blur(6px);
 }
+
 body:has(dialog[open]) {
   overflow: hidden;
 }
+
 .panel {
   padding: 28px;
   font-size: 15px;
 }
+
 .panel > .row:first-child {
   margin-bottom: 22px;
 }
+
 .panel h2 {
   font-size: 24px;
 }
+
 .panel p {
   color: #615c57;
 }
+
 .panel .primary {
   width: 100%;
   margin-top: 24px;
 }
+
 .panel input,
 .panel select {
   border: 1px solid #d3cfc9;
@@ -40,6 +48,7 @@ body:has(dialog[open]) {
   min-width: 0;
   padding: 10px;
 }
+
 .panel label {
   display: block;
   min-width: 0;
@@ -47,15 +56,18 @@ body:has(dialog[open]) {
   font-size: 14px;
   font-weight: 700;
 }
+
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
+
 .panel [role='alert'] {
   color: #ae3123;
   margin-top: 16px;
 }
+
 @media (max-width: 740px) {
   .panel {
     padding: 22px;

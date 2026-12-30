@@ -116,10 +116,12 @@ h2 svg {
     margin-top: 20px;
     font-size: 14px;
   }
+
   h2 {
     font-size: 16px;
     gap: 7px;
   }
+
   h2 svg {
     width: 20px;
   }

@@ -1,0 +1,42 @@
+.content {
+  padding: 36px 0 70px;
+}
+
+.overview article,
+#history {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 26px 30px;
+  box-shadow: 0 3px 8px #45281103;
+}
+
+.info p {
+  margin-bottom: 16px;
+}
+
+.info a {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 750;
+  color: #b64b00;
+}
+
+@media (max-width: 1150px) {
+  .overview article,
+  #history {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 740px) {
+  .content {
+    padding-top: 18px;
+  }
+
+  .overview article,
+  #history {
+    padding: 18px 15px;
+    border-radius: 17px;
+  }
+}

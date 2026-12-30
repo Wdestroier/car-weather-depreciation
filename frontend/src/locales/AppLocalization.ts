@@ -25,7 +25,6 @@ export abstract class AppLocalization {
   abstract readonly addVehicle: string
   abstract readonly emptyGarage: string
   abstract readonly emptyGarageHint: string
-  abstract readonly onixImage: string
   abstract readonly imageUnavailable: string
   abstract readonly addExposure: string
   abstract readonly register: string

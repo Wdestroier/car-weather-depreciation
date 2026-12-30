@@ -1,4 +1,5 @@
 import { AppLocalization } from '../locales/AppLocalization'
+import { CarColor } from '../models/CarColor'
 import type { Vehicle, VehicleInput } from '../models/Vehicle'
 import type { ExposureInterval, ExposureInput } from '../models/ExposureInterval'
 import type { VehicleExposureSummary } from '../models/VehicleExposureSummary'
@@ -35,4 +36,51 @@ export const VehicleService = {
     request<ExposureInterval>(id + '/exposures/' + intervalId + '/', 'PUT', data),
   deleteExposure: (id: number, intervalId: number) =>
     request<void>(id + '/exposures/' + intervalId + '/', 'DELETE'),
+
+  findVehiclePresentation(vehicle: VehicleInput) {
+    // Remove surrounding whitespaces, convert to lower case and collapse whitespaces to a single space.
+    function normalize(value: string) {
+      return value.trim().toLowerCase().replace(/\s+/g, ' ')
+    }
+
+    const brand = normalize(vehicle.brand)
+    const model = normalize(vehicle.model)
+    const entry = catalog.find(
+      (item) =>
+        item.years.includes(vehicle.year) &&
+        item.brands.some((alias) => normalize(alias) === brand) &&
+        item.models.some((alias) => normalize(alias) === model),
+    )
+    const image = entry?.images[vehicle.color]
+
+    return {
+      name: entry?.name ?? vehicle.model,
+      trim: entry?.trim,
+      bodyStyle: entry?.bodyStyle,
+      imageUrl: image ? `/assets/cars/${image}` : undefined,
+    }
+  },
 }
+
+type VehicleCatalogEntry = {
+  brands: string[]
+  models: string[]
+  years: number[]
+  name: string
+  trim?: string
+  bodyStyle?: string
+  images: Partial<Record<CarColor, string>>
+}
+
+// List only the model years and colors represented by the images in public/assets/cars.
+const catalog: VehicleCatalogEntry[] = [
+  {
+    brands: ['Chevrolet', 'GM'],
+    models: ['Onix RS', 'Onix Hatch RS', 'Onix RS Hatch'],
+    years: [2027],
+    name: 'Onix',
+    trim: 'RS',
+    bodyStyle: 'Hatch',
+    images: { [CarColor.BLACK]: 'onix.webp' },
+  },
+]

@@ -1,0 +1,21 @@
+.choice button {
+  display: flex;
+  align-items: center;
+}
+
+.choice {
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding-block: 14px;
+}
+
+.choice button:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+  gap: 6px;
+  flex: 1;
+}
+
+.choice svg {
+  flex-shrink: 0;
+}
