@@ -2,7 +2,7 @@
 
 [English](README.md) | **Português**
 
-![Painel do Car Exposure com exposição solar e estimativa de desgaste da pintura](docs/dashboard.png)
+![Painel do Car Exposure com exposição solar e estimativa de desgaste da pintura](docs/dashboard-br.png)
 
 O Car Exposure estima como o sol afeta a pintura do carro ao longo do tempo. A partir do local e dos horários de estacionamento registrados, o aplicativo consulta a irradiação solar na [OpenWeather](https://openweathermap.org/api/solar-irradiance) (veja [infra.py](backend/vehicles/infra.py)). A estimativa de desgaste (veja [services.py](backend/vehicles/services.py)) usa como referência as medições de brilho do verniz após 36 meses de exposição descritas por [Green (2001, p. 61)](https://www.paint.org/wp-content/uploads/2021/09/jctJULY01-Green.pdf#page=7).
 

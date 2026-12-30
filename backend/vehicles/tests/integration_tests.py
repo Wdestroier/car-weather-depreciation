@@ -1,6 +1,7 @@
 import os
 from unittest.mock import patch
 
+from django.db import OperationalError
 from rest_framework.test import APITestCase
 
 from ..models import Vehicle
@@ -26,6 +27,19 @@ class VehicleApiTests(APITestCase):
         self.assertContains(self.client.get("/api/docs/"), "SwaggerUIBundle")
         schema = self.client.get("/api/schema/?format=json").json()
         self.assertIn("/api/vehicles/{id}/summary/", schema["paths"])
+
+    def test_health(self):
+        """Check that the API and database respond."""
+        response = self.client.get("/api/health/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"status": "ok"})
+
+    @patch("base.services.connection.cursor", side_effect=OperationalError)
+    def test_health_without_database(self, cursor):
+        """Report an unavailable database."""
+        response = self.client.get("/api/health/")
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json(), {"status": "unavailable"})
 
     @patch.dict(os.environ, {"OPENWEATHER_API_KEY": "test-key"})
     @patch("vehicles.infra.requests.get")

@@ -1,0 +1,7 @@
+.dockerignore
+.env
+.venv/
+Dockerfile
+**/__pycache__/
+*.egg-info/
+db.sqlite3

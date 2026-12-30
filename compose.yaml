@@ -1,0 +1,53 @@
+name: car-exposure
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: car_exposure
+      POSTGRES_USER: car_exposure
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-local-demo-only}
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "car_exposure"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DJANGO_DB_ENGINE: postgresql
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-demo-only}
+      DATABASE_HOST: db
+      DATABASE_NAME: car_exposure
+      DATABASE_USER: car_exposure
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-local-demo-only}
+      # The database is only reachable from the private Compose network.
+      DATABASE_SSLMODE: disable
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:29000/api/health/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:29001:29001"
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+    restart: unless-stopped
+
+volumes:
+  db-data:
