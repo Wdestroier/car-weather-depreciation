@@ -1,6 +1,14 @@
+# Back-end
 __pycache__/
 *.py[cod]
 .venv/
 .env
 db.sqlite3
 *.egg-info/
+
+# Front-end
+node_modules/
+dist/
+*.tsbuildinfo
+.env.local
+.env.*.local
